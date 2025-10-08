@@ -1,6 +1,6 @@
 $(document).ready(function() {
 	if ( $("link[href*='common/css/xeicon']").length < 1 ) {
-		$('<link href="/common/css/xeicon/xeicon.min.css" rel="stylesheet">').appendTo('head');
+		$('<link href="' + Rhymix.getBaseUrl() + 'common/css/xeicon/xeicon.min.css" rel="stylesheet">').appendTo('head');
 	}
 
 	var thumb, width, height;
@@ -1000,4 +1000,5 @@ function sformat(s) {
 		fm[2] = (fm[2] < 10) > 0 ? '0' + fm[2] : fm[2];
 
 	return fm[0] + fm[1] + fm[2];
+
 }
