@@ -7,6 +7,10 @@
  */
 class PreviewController extends Preview
 {
+	private function isPreviewEditorSupported($editor_skin)
+	{
+		return in_array($editor_skin, ['ckeditor', 'roundeditor'], true);
+	}
 	/**
 	 * Initialization
 	 * @return void
@@ -202,7 +206,7 @@ class PreviewController extends Preview
 			{
 				$editor_config = EditorModel::getEditorConfig($module_srl);
 				// 댓글 허용시에만 임베딩 활성화
-				if ( $oDocument->get('comment_status') === 'ALLOW' && $editor_config->comment_editor_skin === 'ckeditor' )
+				if ( $oDocument->get('comment_status') === 'ALLOW' && $this->isPreviewEditorSupported($editor_config->comment_editor_skin) )
 				{
 					Context::addJsFile($module_path . 'tpl/js/_ckeditor.js', '', '', 0, 'body');
 				}
@@ -215,7 +219,7 @@ class PreviewController extends Preview
 			if ( $act === 'dispBoardWrite' )
 			{
 				$editor_config = EditorModel::getEditorConfig($module_srl);
-				if ( $editor_config->editor_skin === 'ckeditor' )
+				if ( $this->isPreviewEditorSupported($editor_config->editor_skin) )
 				{
 					if ( $use_embed )
 					{
@@ -259,7 +263,7 @@ class PreviewController extends Preview
 				}
 
 				$editor_config = EditorModel::getEditorConfig($module_srl);
-				if ( $editor_config->comment_editor_skin === 'ckeditor' )
+				if ( $this->isPreviewEditorSupported($editor_config->comment_editor_skin) )
 				{
 					// (대댓글 쓰기 모드에선 이미 css를 로드했으므로) 그 외의 경우(댓글 쓰기/수정)에만 로드함
 					if ( $act !== 'dispBoardReplyComment' )
